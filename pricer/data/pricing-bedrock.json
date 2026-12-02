@@ -1,7 +1,7 @@
 {
   "models": [
     {
-      "name": "amazon-ergo-1.0",
+      "name": "global.amazon.ergo-1.0",
       "input": {
         "cache_write": 1.25,
         "cached": 0.03,
@@ -11,7 +11,7 @@
       "recent": true
     },
     {
-      "name": "amazon-ergo-1.0",
+      "name": "us.amazon.ergo-1.0",
       "input": {
         "cache_write": 1.375,
         "cached": 0.033,
@@ -21,7 +21,7 @@
       "recent": true
     },
     {
-      "name": "nova-2-lite",
+      "name": "us.amazon.nova-2-lite",
       "input": {
         "cache_write": null,
         "cached": 0.075,
@@ -31,7 +31,7 @@
       "recent": true
     },
     {
-      "name": "nova-2-omni",
+      "name": "us.amazon.nova-2-omni",
       "input": {
         "cache_write": null,
         "cached": 0.075,
@@ -41,7 +41,7 @@
       "recent": true
     },
     {
-      "name": "nova-2-pro",
+      "name": "us.amazon.nova-2-pro",
       "input": {
         "cache_write": null,
         "cached": 0.3125,
@@ -51,7 +51,7 @@
       "recent": true
     },
     {
-      "name": "titan-text-embeddings-v2",
+      "name": "us.amazon.titan-text-embeddings-v2",
       "input": {
         "cache_write": null,
         "cached": null,

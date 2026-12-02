@@ -7,7 +7,7 @@ pub const BEDROCK: ProviderPricing = ProviderPricing {
 
 const BEDROCK_MODELS: &[ModelPricing] = &[
 	ModelPricing {
-		name: "amazon-ergo-1.0",
+		name: "global.amazon.ergo-1.0",
 		prices: TokenPrices {
 			input_normal: 1.0,
 			input_cached: Some(0.03),
@@ -18,7 +18,7 @@ const BEDROCK_MODELS: &[ModelPricing] = &[
 		tiers: &[],
 	},
 	ModelPricing {
-		name: "amazon-ergo-1.0",
+		name: "us.amazon.ergo-1.0",
 		prices: TokenPrices {
 			input_normal: 1.1,
 			input_cached: Some(0.033),
@@ -29,7 +29,7 @@ const BEDROCK_MODELS: &[ModelPricing] = &[
 		tiers: &[],
 	},
 	ModelPricing {
-		name: "nova-2-lite",
+		name: "us.amazon.nova-2-lite",
 		prices: TokenPrices {
 			input_normal: 0.3,
 			input_cached: Some(0.075),
@@ -40,7 +40,7 @@ const BEDROCK_MODELS: &[ModelPricing] = &[
 		tiers: &[],
 	},
 	ModelPricing {
-		name: "nova-2-omni",
+		name: "us.amazon.nova-2-omni",
 		prices: TokenPrices {
 			input_normal: 0.3,
 			input_cached: Some(0.075),
@@ -51,7 +51,7 @@ const BEDROCK_MODELS: &[ModelPricing] = &[
 		tiers: &[],
 	},
 	ModelPricing {
-		name: "nova-2-pro",
+		name: "us.amazon.nova-2-pro",
 		prices: TokenPrices {
 			input_normal: 1.25,
 			input_cached: Some(0.3125),
@@ -62,7 +62,7 @@ const BEDROCK_MODELS: &[ModelPricing] = &[
 		tiers: &[],
 	},
 	ModelPricing {
-		name: "titan-text-embeddings-v2",
+		name: "us.amazon.titan-text-embeddings-v2",
 		prices: TokenPrices {
 			input_normal: 0.02,
 			input_cached: None,

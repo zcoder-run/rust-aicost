@@ -38,7 +38,7 @@ Create/update the json version of this model name/pricing.
   - For Anthropic Models, cache write price, take the `5m` price
   - For Anthropic models (Claude), make sure you get the model names from the model is, and remove the `-2025...`
 
-# Bedrock
+# bedrock
 
 The model names of bedrock are like this 
 
@@ -47,6 +47,7 @@ The model names of bedrock are like this
 "us.amazon.ergo-1.0"
 
 Also, if the amazon name have "amazon" you can skip it as we have `amazon.` already in the namespace. 
+For example if name in md is `amazon-ergo-1.0` for global the model name is `global.amazon.ergo-1.0"`
 
 So make sure to infer the correct name from the md table. 
 

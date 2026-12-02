@@ -1,7 +1,7 @@
 # Options
 
 ```toml
-model = "dflash"
+model = "luna-xhigh"
 input_concurrency = 6
 ```
 

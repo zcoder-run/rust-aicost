@@ -263,7 +263,7 @@ fn test_cost_compute_bedrock_upstream_pricing() -> TestResult {
 		assert_eq!(direct_cost.tier, expected_tier);
 
 		for adapter in ["bedrock_api", "bedrock_sigv4"] {
-			let model_id = format!("{adapter}::{profile}.{provider}.{model}");
+			let model_id = format!("{adapter}::{profile}.{provider}.{model}-pricing-test-suffix");
 			let bedrock_cost = compute(adapter, &model_id, &usage)?;
 
 			assert_eq!(bedrock_cost.total, direct_cost.total, "{model_id}");
@@ -295,7 +295,17 @@ fn test_cost_compute_bedrock_catalog_pricing() -> TestResult {
 		}),
 		..Default::default()
 	};
-	let cases = ["nova-2-lite", "amazon.nova-2-lite-v1:0", "us.amazon.nova-2-lite-v1:0"];
+	let cases = [
+		"nova-2-lite",
+		"amazon.nova-2-lite-v1:0",
+		"us.amazon.nova-2-lite-v1:0",
+		"global.amazon.nova-2-lite",
+		"global.amazon.nova-2-lite-v1:0",
+		"global.amazon.nova-2-lite-xhigh",
+		"global.amazon.nova-2-lite-xhigh-v1:0",
+		"global.amazon.nova-2-lite-v1:0-xhigh",
+		"us.amazon.nova-2-lite-v1:0-high",
+	];
 
 	// -- Exec & Check
 	for adapter in ["bedrock_api", "bedrock_sigv4"] {
@@ -316,6 +326,27 @@ fn test_cost_compute_bedrock_catalog_pricing() -> TestResult {
 }
 
 #[test]
+fn test_cost_compute_bedrock_catalog_pricing_by_profile() -> TestResult {
+	// -- Setup & Fixtures
+	let usage = Usage {
+		prompt_tokens: Some(1_000),
+		completion_tokens: Some(500),
+		..Default::default()
+	};
+	let cases = [("global.amazon.ergo-1.0-v1:0", 0.0025), ("us.amazon.ergo-1.0-v1:0", 0.00275)];
+
+	// -- Exec & Check
+	for adapter in ["bedrock_api", "bedrock_sigv4"] {
+		for (model_name, expected_total) in cases {
+			let cost = compute(adapter, model_name, &usage)?;
+			assert_eq!(cost.total, expected_total, "{adapter}::{model_name}");
+		}
+	}
+
+	Ok(())
+}
+
+#[test]
 fn test_cost_compute_bedrock_model_not_found() -> TestResult {
 	// -- Setup & Fixtures
 	let usage = Usage::default();
@@ -323,7 +354,14 @@ fn test_cost_compute_bedrock_model_not_found() -> TestResult {
 		"us.meta.llama",
 		"global.openai.unknown-model",
 		"gpt-4o-mini",
+		"nova-2-lite-unknown",
+		"amazon.nova-2-lite-unknown-v1:0",
 		"us.amazon.nova-2-lite-unknown-v1:0",
+		"us.amazon.nova-2-lite-v1:0-unknown",
+		"eu.amazon.nova-2-lite-v1:0",
+		"eu.amazon.nova-2-lite-v1:0-xhigh",
+		"ergo-1.0",
+		"amazon.ergo-1.0-v1:0",
 		"amazon-ergo-1.0",
 		"us.amazon.amazon-ergo-1.0-v1:0",
 	];
