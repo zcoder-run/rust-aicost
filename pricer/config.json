@@ -7,12 +7,17 @@
     },
     {
       "name": "openai",
-      "do_json": true,
+      "do_json": false,
       "url": ""
     },
     {
       "name": "gemini",
       "do_json": false,
+      "url": ""
+    },
+    {
+      "name": "bedrock",
+      "do_json": true,
       "url": ""
     },
     {
