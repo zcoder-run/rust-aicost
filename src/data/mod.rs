@@ -12,12 +12,16 @@ mod data_together;
 mod data_xai;
 mod data_zai;
 
+// for cost to peek on model names
+pub mod data_bedrock;
+
 use crate::ProviderPricing;
 
 pub const PROVIDERS: &[ProviderPricing] = &[
 	data_openai::OPENAI,
 	data_groq::GROQ,
 	data_gemini::GEMINI,
+	data_bedrock::BEDROCK,
 	data_deepseek::DEEPSEEK,
 	data_anthropic::ANTHROPIC,
 	data_xai::XAI,

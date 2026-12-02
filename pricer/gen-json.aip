@@ -20,6 +20,8 @@ local base_dir = p_utils.base_dir
 --             https://claude.com/pricing#api
 --             Overview https://docs.anthropic.com/en/docs/about-claude/models/overview
 -- GEMINI    - https://ai.google.dev/pricing
+-- BEDROCK   - https://aws.amazon.com/bedrock/pricing/
+--             https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-amazon.html
 -- XAI       - https://console.x.ai/team/5577cfb2-dfde-4893-9817-4eb4de1d4098/models
 -- GROQ      - https://console.groq.com/docs/models 
 --           - pricing: https://groq.com/pricing/
