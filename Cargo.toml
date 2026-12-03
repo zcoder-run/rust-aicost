@@ -1,6 +1,6 @@
 [package]
 name = "aicost"
-version = "0.3.13"
+version = "0.4.0"
 publish = false  # WIP, remove/comment before release
 description = "Compute LLM usage costs based on the genai::Usage type."
 license = "MIT OR Apache-2.0"
