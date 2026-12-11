@@ -7,7 +7,7 @@
     },
     {
       "name": "openai",
-      "do_json": false,
+      "do_json": true,
       "url": ""
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "name": "bedrock",
-      "do_json": true,
+      "do_json": false,
       "url": ""
     },
     {

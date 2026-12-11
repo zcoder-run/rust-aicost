@@ -1,6 +1,16 @@
 {
   "models": [
     {
+      "name": "gpt-6.3-astra",
+      "input": {
+        "cache_write": 10,
+        "cached": 0.4,
+        "normal": 8
+      },
+      "output": 40,
+      "recent": true
+    },
+    {
       "name": "gpt-6.2-astra",
       "input": {
         "cache_write": 10,
@@ -19,7 +29,7 @@
           "output": 60
         }
       ],
-      "recent": true
+      "recent": false
     },
     {
       "name": "gpt-6.2-sol",
